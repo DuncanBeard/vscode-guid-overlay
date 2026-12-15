@@ -1,0 +1,32 @@
+GUID Visual Overlay — Give every GUID a face
+32 seconds • Electronic instrumental music, no dialogue.
+
+00:00  Spot the difference.
+Two GUIDs appear. The last digits, 0 and 9, light up.
+
+00:02  Give every GUID a face.
+A violet robot with glowing eyes floats into view.
+
+00:04  Hover over a GUID.
+In VS Code, hovering over ownerId reveals a purple robot.
+The editorId differs by one digit: its robot is yellow.
+The adminId matches the ownerId: the purple robot returns.
+
+00:10  One GUID. 18 avatar styles.
+A series of different portraits slide over the same GUID.
+
+00:14  Generated offline.
+The robot returns. Avatars are rendered locally.
+
+00:16  Run Insert GUID.
+The Command Palette opens. Selecting Insert GUID adds a new
+GUID to traceId. Its hover reveals a blue robot.
+
+00:22  Optional: Look up a GUID in Azure AD.
+A link appears beneath the avatar in VS Code. No lookup is run.
+
+00:26  More robots spiral around the mascot.
+
+00:28  GUID Visual Overlay. Free on the VS Code Marketplace.
+Paste into VS Code Quick Open:
+ext install duncanbeard.guid-visual-overlay

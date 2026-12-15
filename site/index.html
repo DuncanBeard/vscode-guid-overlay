@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GUID Visual Overlay — Give every GUID a face</title>
+  <meta name="description" content="Recognize matching GUIDs across files with a hover in VS Code. Explore 18 locally generated avatar styles and optional Azure AD lookup.">
+  <meta name="theme-color" content="#080810">
+  <meta property="og:title" content="GUID Visual Overlay for VS Code">
+  <meta property="og:description" content="Give every GUID a face. Same GUID, same avatar, across every file.">
+  <link rel="canonical" href="https://duncanbeard.github.io/vscode-guid-overlay/">
+  <meta property="og:url" content="https://duncanbeard.github.io/vscode-guid-overlay/">
+  <meta property="og:image" content="https://duncanbeard.github.io/vscode-guid-overlay/media/reel.webp">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="code" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M17.32.33a1.47 1.47 0 0 1 1.63-.2l4.25 2.04c.49.24.8.73.8 1.29v17.08c0 .55-.31 1.05-.8 1.29l-4.25 2.04a1.47 1.47 0 0 1-1.63-.2L7.58 14.8l-4.24 3.24a.94.94 0 0 1-1.2-.06L.32 16.32a.97.97 0 0 1 0-1.45L4.02 12 .32 9.13a.97.97 0 0 1 0-1.45l1.82-1.66a.94.94 0 0 1 1.2-.06L7.58 9.2zm.53 6.28L10.83 12l7.02 5.39z"/>
+    </symbol>
+    <symbol id="git" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.24.71-3.93-1.37-3.93-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.09 1.78 1.21 1.78 1.21 1.04 1.79 2.73 1.28 3.4.98.1-.76.41-1.28.74-1.57-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.79.12 3.08.75.81 1.19 1.85 1.19 3.12 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 6 19Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15.8-5L21 9m0-6v6h-6M21 13a9 9 0 0 1-15.8 5L3 15m0 6v-6h6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="mark.svg" alt="" width="36" height="36">GUID Visual Overlay</a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demo">In action</a>
+        <a href="#styles">Avatar styles</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="bar-actions">
+        <a class="github" href="https://github.com/DuncanBeard/vscode-guid-overlay" aria-label="View source on GitHub"><svg><use href="#git"/></svg></a>
+        <a class="button compact" href="https://marketplace.visualstudio.com/items?itemName=duncanbeard.guid-visual-overlay">Install<span> extension</span><svg><use href="#external"/></svg></a>
+        <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="overview" aria-labelledby="headline">
+      <div class="wrap hero">
+        <div class="hero-text">
+          <div class="eyebrow"><svg><use href="#code"/></svg> VS Code Extension</div>
+          <h1 id="headline">Give every<br><span>GUID</span> a face.</h1>
+          <p>Hover over any GUID in VS Code to reveal a unique avatar. Same GUID, same face, across every file.</p>
+          <div class="actions">
+            <a class="button primary" href="https://marketplace.visualstudio.com/items?itemName=duncanbeard.guid-visual-overlay"><svg><use href="#code"/></svg>Install in VS Code</a>
+            <a class="button secondary" href="media/reel.mp4" id="watch"><svg><use href="#play"/></svg>Watch reel <span>0:32</span></a>
+          </div>
+          <div class="perks">
+            <span><svg viewBox="0 0 24 24"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg>Free &amp; open source</span>
+            <span><svg viewBox="0 0 24 24"><path d="M2 2l20 20M9 5a16 16 0 0 1 13 3M2 8q1.3-1 3.4-2M6 12q2-1.5 4-1.6m4-0.1q2.3.3 4 1.7m-9 4a5 5 0 0 1 6 0M12 20h.01"/></svg>Works offline</span>
+          </div>
+        </div>
+        <div class="universe" aria-hidden="true">
+          <div class="stars"></div>
+          <div class="mascot"><img src="media/orbit-bot.webp" alt="" width="1200" height="1200" fetchpriority="high"></div>
+          <div class="guid"><code>550e8400-e29b-41d4-a716-446655440010</code>
+            <svg class="cursor" viewBox="0 0 35 40"><path d="M3 2 31 22 18 24 11 36Z" fill="white" stroke="#51328e" stroke-width="2.2"/></svg>
+          </div>
+        </div>
+        <a class="explore" href="#demo"><i></i>Scroll to explore</a>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap showcase">
+        <div class="intro">
+          <div class="kicker">The extension</div>
+          <h2 id="demo-title">See it in action.</h2>
+        </div>
+        <div class="steps" role="group" aria-label="Select a recording">
+          <button aria-pressed="true" data-clip="hover"><span>01</span>Recognize a GUID</button>
+          <p>Follow the owner, editor and admin IDs. One digit changes the avatar. The matching pair share a face.</p>
+          <button aria-pressed="false" data-clip="insert"><span>02</span>Insert a new GUID</button>
+          <p>Run <b>Insert GUID</b> from the Command Palette. VS Code places a new GUID at your cursor, ready to hover.</p>
+          <button aria-pressed="false" data-clip="directory"><span>03</span>Look up an identity</button>
+          <p>Opt into Azure AD lookup to identify a user, group, service principal or app. Off by default.</p>
+        </div>
+        <div class="screen">
+          <div class="captures">
+            <video class="current" muted loop playsinline preload="none" poster="media/hover.webp" src="media/hover.mp4" aria-label="Hovering over three GUIDs reveals a purple robot, a yellow robot, then the same purple robot."></video>
+            <video muted loop playsinline preload="none" poster="media/insert.webp" src="media/insert.mp4" aria-label="Insert GUID fills the traceId field in workspace.ts with a new GUID."></video>
+            <video muted loop playsinline preload="none" poster="media/directory.webp" src="media/directory.mp4" aria-label="The hover in access.ts includes a Look up in Azure AD link."></video>
+          </div>
+          <div class="controls">
+            <button id="playback" aria-label="Play recording"><svg><use href="#play"/></svg></button>
+            <span>Recorded in VS Code</span>
+            <button id="zoom" aria-label="Expand screenshot" title="Expand screenshot"><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles" class="wrap" aria-labelledby="styles-title">
+      <div class="kicker">Avatar styles</div>
+      <h2 id="styles-title">One GUID. <span>18 styles.</span></h2>
+      <p>Pick a style to preview it, then copy the setting into <code>settings.json</code>.</p>
+      <div class="studio">
+        <div class="preview">
+          <div class="portrait" aria-hidden="true"><span></span></div>
+          <h3 aria-live="polite">Bottts</h3>
+          <button id="sample" title="Try another sample GUID" aria-label="Try another sample GUID"><code>550e8400-e29b-41d4-a716-446655440010</code><svg><use href="#refresh"/></svg></button>
+        </div>
+        <div class="picker">
+          <div class="faces" role="group" aria-label="Choose an avatar style"></div>
+          <button id="setting" class="snippet" title="Copy setting"><code>"guidVisualOverlay.avatarStyle": <b>"bottts"</b></code><svg><use href="#copy"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
+      <div><div class="kicker">FAQ</div><h2 id="faq-title">Good to know.</h2></div>
+      <div class="questions">
+        <details><summary>Does my code leave my machine?</summary><p>Avatar generation happens entirely on your machine. The extension only makes directory lookups if you opt in. Those use the GUID and your signed-in Azure CLI, not your file contents.</p></details>
+        <details><summary>Will the same GUID always look the same?</summary><p>Yes, within the same avatar style. The extension ignores letter case, so even the uppercase version gets the same face. Use the same style as your teammates to see the same avatars. For an exact match, compare the GUIDs themselves.</p></details>
+        <details><summary>Which files and GUIDs work?</summary><p>Hover over a dashed GUID in any VS Code text editor, including source files, JSON and logs. The extension recognizes hexadecimal characters in the standard 8-4-4-4-12 format.</p></details>
+        <details><summary>How do I enable Azure AD lookup?</summary><p>Install the Azure CLI and sign in with <code>az login</code>. In a trusted workspace, set <code>guidVisualOverlay.aadLookupMode</code> to <code>enabled</code> for a lookup link, or <code>auto</code> for inline results on hover. Set it back to <code>disabled</code> for avatars only.</p></details>
+        <details><summary>Is there a shortcut to insert a GUID?</summary><p>Press <kbd>Ctrl+K</kbd>, then <kbd>Ctrl+Alt+Shift+G</kbd>. You can also search for <b>Insert GUID</b> in the Command Palette or change its binding under Keyboard Shortcuts.</p></details>
+      </div>
+    </section>
+
+    <section class="outro" aria-label="Install the extension">
+      <img src="media/orbit-bot.webp" width="160" height="160" loading="lazy" alt="">
+      <h2>Give every GUID a face.</h2>
+      <a class="button primary" href="https://marketplace.visualstudio.com/items?itemName=duncanbeard.guid-visual-overlay"><svg><use href="#code"/></svg>Install in VS Code</a>
+      <button id="install" class="snippet" title="Copy Quick Open command"><code>ext install duncanbeard.guid-visual-overlay</code><svg><use href="#copy"/></svg></button>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#overview"><img src="mark.svg" alt="" width="30" height="30">GUID Visual Overlay</a>
+    <a href="https://github.com/DuncanBeard/vscode-guid-overlay">GitHub</a>
+    <a href="https://github.com/DuncanBeard/vscode-guid-overlay/blob/main/LICENSE">MIT License</a>
+    <button id="attribution">Artwork credits</button>
+  </footer>
+
+  <dialog id="viewer" aria-label="Media viewer">
+    <form method="dialog">
+      <button type="button" id="cut">View portrait cut</button>
+      <button aria-label="Close"><svg><use href="#close"/></svg></button>
+    </form>
+    <video controls playsinline preload="none" aria-label="GUID Visual Overlay, 32-second reel with music and on-screen titles"></video>
+    <img alt="">
+    <div class="downloads">
+      <a href="media/reel.mp4" download="GUID-Visual-Overlay.mp4">Download reel</a>
+      <a href="media/reel.txt">Text description</a>
+    </div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="credits-title">
+    <form method="dialog"><button aria-label="Close"><svg><use href="#close"/></svg></button></form>
+    <h3 id="credits-title">Artwork credits</h3>
+    <p>Avatar previews are rendered locally using <a href="https://www.dicebear.com/">DiceBear</a>. The following sets and their neutral variants are adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>:</p>
+    <ul>
+      <li><a href="https://www.figma.com/community/file/1184595184137881796">Adventurer</a> — Lisa Wischofsky</li>
+      <li><a href="https://www.figma.com/community/file/986078800058673824">Big Ears</a> — The Visual Team</li>
+      <li><a href="https://www.figma.com/community/file/881358461963645496">Big Smile</a> — Ashley Seo</li>
+      <li><a href="https://www.figma.com/community/file/966199982810283152">Croodles</a> — Vijay Verma</li>
+      <li><a href="https://www.figma.com/community/file/1356575240759683500">Dylan</a> — Natalia Spivak</li>
+      <li><a href="https://www.figma.com/community/file/829741575478342595">Micah</a> — Micah Lanier</li>
+      <li><a href="https://personas.draftbit.com/">Personas</a> — Draftbit</li>
+    </ul>
+    <p><a href="https://bottts.com/">Bottts</a> and <a href="https://avataaars.com/">Avataaars</a> — Pablo Stanley (free for personal and commercial use).</p>
+    <p><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: Lorelei — Lisa Wischofsky, Notionists — Zoish, Open Peeps — Pablo Stanley.</p>
+    <p>Inter typeface by Rasmus Andersson, <a href="fonts/Inter-OFL.txt">SIL Open Font License</a>.</p>
+  </dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>
