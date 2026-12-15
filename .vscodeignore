@@ -4,6 +4,7 @@ tsconfig.json
 
 # Development files
 .vscode/**
+.pi/**
 .github/**
 site/**
 .git/**
