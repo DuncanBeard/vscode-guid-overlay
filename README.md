@@ -2,7 +2,9 @@
 
 Hover over any GUID to see a unique, deterministic avatar.
 
-![Demo](https://raw.githubusercontent.com/duncanbeard/vscode-guid-overlay/main/images/demo.gif)
+[Website](https://duncanbeard.github.io/vscode-guid-overlay/) · [Watch the 32-second reel](https://duncanbeard.github.io/vscode-guid-overlay/media/reel.mp4) · [Install from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=duncanbeard.guid-visual-overlay)
+
+![Hovering over three GUIDs in VS Code reveals the same purple robot for the two matching GUIDs.](https://raw.githubusercontent.com/DuncanBeard/vscode-guid-overlay/main/site/media/demo.gif)
 
 ## Features
 
@@ -102,6 +104,14 @@ bun run watch
 # Production build (minified)
 bun run vscode:prepublish
 ```
+
+### Website and reel
+
+Open `site/index.html` directly, or run `python -m http.server 8000 --bind 127.0.0.1 --directory site` from the repo root and visit `http://127.0.0.1:8000/`. No build step or external API is required.
+
+For GitHub Pages, select **GitHub Actions** under [Settings → Pages → Build and deployment → Source](https://github.com/DuncanBeard/vscode-guid-overlay/settings/pages) once. The [Pages workflow](https://github.com/DuncanBeard/vscode-guid-overlay/actions/workflows/pages.yml) publishes only `site/` when a push to `main` changes the site or workflow. To redeploy without a commit, choose **Run workflow** on `main`.
+
+`site/media/reel.mp4` is the standalone 1080p video. `site/media/portrait.mp4` is the 9:16 cut with magnified close-ups for phones. The `hover`, `insert`, and `directory` MP4s and WebP stills are captures of the extension in VS Code using sample data. The site and reel use a custom 3D mascot; the editor recordings show the real extension output. No directory query was performed for the demo.
 
 ### Publishing
 
